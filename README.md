@@ -1,9 +1,9 @@
 # Payment_receipt_portal
-A front-end web-based payment receipt generator for Lourdes Mata Central School with secure login, preview, edit, and A4 print-ready receipt system and This project was designed and developed as a client-based freelance solution for Lourdes Mata Central School, focusing on usability, modern UI, and efficient receipt management.
+A front-end web-based payment receipt generator for CITE COLLEGE OF EXCELLENCE with secure login, preview, edit, and A4 print-ready receipt system and This project was designed and developed as a client-based freelance solution for CITE COLLEGE OF EXCELLENCE, focusing on usability, modern UI, and efficient receipt management.
 
-# Lourdes Mata Central School – Payment Receipt Generator Portal
+# CITE – Payment Receipt Generator Portal
 
-A modern, user-friendly web-based **Payment Receipt Generator System** developed for **Lourdes Mata Central School**. This project enables school staff to securely log in, create, preview, edit, and print professional fee receipts with a consistent premium design and smooth user experience.
+A modern, user-friendly web-based **Payment Receipt Generator System** developed for **CITE COLLEGE OF EXCELLENCE**. This project enables school staff to securely log in, create, preview, edit, and print professional fee receipts with a consistent premium design and smooth user experience.
 
 ---
 
@@ -24,7 +24,7 @@ The system follows a structured multi-step workflow for accuracy and transparenc
 
 ## 🏫 Client Details
 
-**Institution:** Lourdes Mata Central School,Chavara
+**Institution:** CITE COLLEGE OF EXCELLENCE
 
 ---
 
@@ -92,7 +92,7 @@ No backend or database integration has been implemented yet.
 * Role: Freelance Front-End Developer
 * Project Type: Independent Freelance Work
 
-This project was designed and developed as a client-based freelance solution for Lourdes Mata Central School, focusing on usability, modern UI, and efficient receipt management.
+This project was designed and developed as a client-based freelance solution for CITE COLLEGE OF EXCELLENCE, focusing on usability, modern UI, and efficient receipt management.
 ---
 ## 🔗 SceenShots
 * login.html.page 
