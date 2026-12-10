@@ -1,0 +1,28 @@
+{
+  "name": "institute_receipt_portal",
+  "version": "1.0.0",
+  "description": "A front-end web-based payment receipt generator for Career Tech with secure login, preview, edit, and A4 print-ready receipt system and This project was designed and developed as a client-based freelance solution for Career Tech Institution, focusing on usability, modern UI, and efficient receipt management.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Reshma-SinghR/Payment_receipt_portal.git"
+  },
+  "keywords": [],
+  "author": "Reshma R Singh",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Reshma-SinghR/Payment_receipt_portal/issues"
+  },
+  "homepage": "https://github.com/Reshma-SinghR/Payment_receipt_portal#readme",
+  "devDependencies": {
+    "electron": "^39.2.6"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0",
+    "sqlite3": "^5.1.7"
+  }
+}

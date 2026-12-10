@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Receipt Print</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ================= SCREEN PREVIEW STYLE ================= */
+
+    body {
+      background: #525659;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 30px 0;
+    }
+
+    /* ✅ Receipt Box (A4 Preview) */
+    .receipt-print {
+      background: white;
+      width: 210mm;
+      min-height: 297mm;
+      /* ✅ A4 Full Height */
+      padding: 15mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    /* Header Centering Fix */
+    .rc-header {
+      position: relative;
+      text-align: center;
+      min-height: 80px;
+      margin-bottom: 20px;
+    }
+
+    .rc-header img {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      max-height: 64px;
+      /* Consistent height */
+    }
+
+    .rc-headtext {
+      display: inline-block;
+      /* allows text-align center from parent to work cleanly */
+      width: 80%;
+      /* restrict width slightly if needed, or keeping it auto */
+      margin: 0 auto;
+    }
+
+    /* Table Amount Centered */
+    .rc-table th:last-child,
+    .rc-table td:last-child {
+      text-align: center !important;
+    }
+
+    /* ✅ Print Buttons */
+    .print-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    /* ✅ Footer Fixed Bottom */
+    .print-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      background: white;
+    }
+
+    .print-footer img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= PRINT SETTINGS ================= */
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: white !important;
+      }
+
+      .receipt-print {
+        width: 100% !important;
+        min-height: 100% !important;
+        padding: 10mm !important;
+        padding-bottom: 180px !important;
+        /* ✅ Space for Footer */
+        box-shadow: none !important;
+      }
+
+      /* ✅ Hide Buttons when printing */
+      .print-controls {
+        display: none !important;
+      }
+
+      /* ✅ Footer stays bottom */
+      .print-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 210mm;
+        /* Force full A4 width */
+        margin-left: -10mm;
+        /* Counteract page margin if needed, depends on browser */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= RECEIPT CONTENT ================= -->
+
+  <div class="receipt-print" id="printArea">
+    <!-- Header -->
+    <div class="rc-header">
+      <img src="img/logo (1).png" alt="logo" class="logo-small" />
+      <div class="rc-headtext">
+        <div class="school-name">CITE COLLEGE OF EXCELLENCE</div>
+        <div class="muted small">
+          SECOND FLOOR, PUTHENPURAYIL ARCADE, ABOVE AXIS BANK, KUNDARA
+        </div>
+        <div class="muted small">
+          KERALA - 691501 | PHONE : +91 90482 58055
+        </div>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h2 class="centered" style="margin: 20px 0; font-size: 18px; text-decoration: underline">
+      FEE RECEIPT
+    </h2>
+
+    <!-- Receipt Info -->
+    <div class="rc-row">
+      <div>
+        <strong>Receipt No :</strong> <span id="pr_receipt_no"></span>
+      </div>
+      <div class="right">
+        <strong>Date :</strong> <span id="pr_date"></span>
+      </div>
+    </div>
+
+    <div class="rc-row">
+      <div><strong>Name :</strong> <span id="pr_name"></span></div>
+    </div>
+
+    <div class="rc-row">
+      <div><strong>Admin No :</strong> <span id="pr_admin_no"></span></div>
+      <div class="right">
+        <strong>Class :</strong> <span id="pr_class_div"></span>
+      </div>
+    </div>
+
+    <hr style="margin: 20px 0" />
+
+    <!-- Fee Table -->
+    <table class="rc-table">
+      <thead>
+        <tr>
+          <th>PARTICULARS</th>
+          <th class="right">AMOUNT (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tuition Fee</td>
+          <td class="right" id="pr_tuition">0.00</td>
+        </tr>
+        <tr>
+          <td>Bus Fee</td>
+          <td class="right" id="pr_bus">0.00</td>
+        </tr>
+        <tr>
+          <td>CCA Fee</td>
+          <td class="right" id="pr_cca">0.00</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>TOTAL</strong></td>
+          <td class="right" id="pr_total">0.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Amount in Words -->
+    <p class="in-words muted small" id="pr_words" style="margin-top: 20px; font-style: italic">
+      (in words)
+    </p>
+
+    <!-- Signature -->
+    <div style="margin-top: 60px; display: flex; justify-content: space-between">
+      <div class="centered">
+        <div style="border-top: 1px solid #222; width: 160px"></div>
+        <div class="small">Received By</div>
+      </div>
+
+      <div class="centered">
+        <div style="border-top: 1px solid #222; width: 160px"></div>
+        <div class="small">Authorized Signature</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER IMAGE OUTSIDE ================= -->
+
+  <div class="print-footer">
+    <img src="img/footer_CT.png" alt="Career Tech Footer" />
+  </div>
+
+  <!-- ================= CONTROLS ================= -->
+
+  <div class="print-controls">
+    <button onclick="window.print()" class="btn-primary">
+      🖨️ Print Receipt
+    </button>
+
+    <a href="form.html" class="btn-primary" style="background: #ef4444; text-decoration: none">
+      Close
+    </a>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>
+<!doctype html>
+<html lang="en">
+
+</html>
